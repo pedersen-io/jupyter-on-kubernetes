@@ -1,16 +1,26 @@
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: "weekly"
+
 updates:
   - package-ecosystem: "docker"
     directory: "/jupyter-hub"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
 
   - package-ecosystem: "docker"
     directory: "/jupyter-datascience-notebook"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
 
   - package-ecosystem: "docker"
     directory: "/mlb-data-pipeline"
-    schedule:
-      interval: "weekly"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
+
+  - package-ecosystem: "pip"
+    directory: "/mlb-data-pipeline"
+    patterns: ["*"]
+    multi-ecosystem-group: "all-dependencies"
